@@ -1,0 +1,6 @@
+{
+  "name": "BKU Komite - SMK Ma'arif 1 Sendang Agung",
+  "description": "Aplikasi Buku Kas Umum (BKU) dan Laporan Pertanggungjawaban Keuangan Komite SMK Ma'arif 1 Sendang Agung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
