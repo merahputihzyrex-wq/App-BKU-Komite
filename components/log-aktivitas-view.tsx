@@ -82,7 +82,7 @@ export function LogAktivitasView({
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
             Log Aktivitas Sistem
           </h1>
           <p className="mt-0.5 text-sm text-slate-600">
@@ -93,15 +93,15 @@ export function LogAktivitasView({
           type="button"
           onClick={handleManualReload}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-950/20 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#0f295c] hover:bg-blue-50/60 disabled:opacity-50"
         >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3.5 w-3.5 text-amber-600 ${loading ? 'animate-spin' : ''}`} />
           Muat Ulang Log
         </button>
       </div>
 
       {/* Filter Tanggal & Tabel */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-amber-400/35 bg-gradient-to-r from-white via-[#f8fbff] to-[#fdfaf0] p-4 shadow-2xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
             <label htmlFor="log-tabel" className="block text-xs font-medium text-slate-600">
@@ -111,7 +111,7 @@ export function LogAktivitasView({
               id="log-tabel"
               value={filterTabel}
               onChange={(e) => setFilterTabel(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             >
               <option value="all">Semua Tabel</option>
               {DAFTAR_TABEL.map((tb) => (
@@ -131,7 +131,7 @@ export function LogAktivitasView({
               type="date"
               value={tanggalMulai}
               onChange={(e) => setTanggalMulai(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
 
@@ -144,14 +144,14 @@ export function LogAktivitasView({
               type="date"
               value={tanggalSelesai}
               onChange={(e) => setTanggalSelesai(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* Tabel Log */}
-      <div className="rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
         {loading ? (
           <TableSkeleton rows={6} />
         ) : filteredLogs.length === 0 ? (
@@ -161,7 +161,7 @@ export function LogAktivitasView({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <thead className="border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] text-xs font-semibold text-amber-50">
                 <tr>
                   <th className="w-44 px-4 py-3">Waktu</th>
                   <th className="w-36 px-4 py-3">Pengguna</th>
@@ -171,16 +171,16 @@ export function LogAktivitasView({
                   <th className="w-20 px-4 py-3 text-right">Rincian</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-blue-900/10">
                 {filteredLogs.map((log) => (
-                  <tr key={String(log.id)} className="hover:bg-slate-50/80">
+                  <tr key={String(log.id)} className="hover:bg-blue-50/50">
                     <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-600">
                       {formatWaktuIndonesia(log.waktu)}
                     </td>
                     <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs text-slate-700">
                       {log.user_id ? `${log.user_id.slice(0, 8)}...` : 'Sistem'}
                     </td>
-                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-medium text-slate-800">
+                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-medium text-[#0f295c]">
                       {log.tabel}
                     </td>
                     <td className="px-4 py-3 text-xs font-semibold">
@@ -193,9 +193,9 @@ export function LogAktivitasView({
                       <button
                         type="button"
                         onClick={() => setDetailLog(log)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#3b1c6b] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#163a82] hover:underline"
                       >
-                        <Eye className="h-3.5 w-3.5" />
+                        <Eye className="h-3.5 w-3.5 text-amber-600" />
                         Lihat
                       </button>
                     </td>

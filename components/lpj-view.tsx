@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Download, FileSpreadsheet, Printer } from 'lucide-react';
+import { Download, FileDown, FileSpreadsheet, Loader2, Printer } from 'lucide-react';
 import {
   Anggaran,
   Kategori,
@@ -28,6 +28,7 @@ import {
   exportLpjToExcel,
   groupPengeluaranByKategori,
 } from '@/lib/export-lpj';
+import { exportLpjToPdf } from '@/lib/export-pdf';
 
 type LpjMode = 'penuh' | 'semester' | 'bulanan';
 
@@ -66,6 +67,7 @@ export function LpjView({
   const [semester, setSemester] = useState<'ganjil' | 'genap'>('ganjil');
   const [kota, setKota] = useState('Sendang Agung');
   const [tanggalLaporan, setTanggalLaporan] = useState(getTodayIso());
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   const effectiveBulanTahun = daftarBulan.includes(bulanTahun)
     ? bulanTahun
@@ -146,6 +148,35 @@ export function LpjView({
     }
   };
 
+  const handleExportPdf = async () => {
+    setDownloadingPdf(true);
+    try {
+      await exportLpjToPdf({
+        pengaturan,
+        logoSignedUrl,
+        tahunAjaran,
+        bku,
+        rekapKategori,
+        kategoriList,
+        kota: kota.trim() || 'Sendang Agung',
+        tanggalLaporan,
+      });
+      onNotify(
+        'success',
+        'Dokumen PDF LPJ berhasil diunduh',
+        `LPJ periode ${bku.labelPeriode} dengan kop resmi ${pengaturan.nama_sekolah}`
+      );
+    } catch {
+      onNotify(
+        'error',
+        'Gagal mengunduh PDF LPJ',
+        'Terjadi kesalahan saat menyusun berkas PDF Laporan Pertanggungjawaban.'
+      );
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
   let nomorRincianPengeluaran = 1;
 
   return (
@@ -153,11 +184,11 @@ export function LpjView({
       {/* Toolbar Kontrol (Disembunyikan saat cetak) */}
       <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
             Laporan Pertanggungjawaban (LPJ)
           </h1>
           <p className="mt-0.5 text-sm text-slate-600">
-            Dokumen resmi pertanggungjawaban keuangan Komite siap cetak A4 dan ekspor
+            Dokumen resmi pertanggungjawaban keuangan Komite siap unduh PDF, cetak A4, dan ekspor
           </p>
         </div>
 
@@ -165,32 +196,45 @@ export function LpjView({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-950/20 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#0f295c] hover:bg-blue-50/60"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-amber-600" />
             Unduh CSV
           </button>
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-950/20 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#0f295c] hover:bg-blue-50/60"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-700" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-[#1d4ed8]" />
             Unduh Excel (.xlsx)
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-[#3a1a69]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-950/20 bg-white px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#0f295c] hover:bg-blue-50/60"
           >
-            <Printer className="h-3.5 w-3.5" />
-            Cetak / Simpan PDF
+            <Printer className="h-3.5 w-3.5 text-[#1d4ed8]" />
+            Cetak A4
+          </button>
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            disabled={downloadingPdf}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-xs font-semibold whitespace-nowrap text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
+          >
+            {downloadingPdf ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
+            ) : (
+              <FileDown className="h-3.5 w-3.5 text-amber-300" />
+            )}
+            {downloadingPdf ? 'Menyusun PDF...' : 'Unduh PDF Resmi'}
           </button>
         </div>
       </div>
 
       {/* Pengaturan Periode & Kota/Tanggal Tanda Tangan */}
-      <div className="no-print rounded-xl border border-slate-200 bg-white p-4">
+      <div className="no-print rounded-xl border border-amber-400/35 bg-gradient-to-r from-white via-[#f8fbff] to-[#fdfaf0] p-4 shadow-2xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <label htmlFor="lpj-ta" className="block text-xs font-medium text-slate-600">
@@ -200,7 +244,7 @@ export function LpjView({
               id="lpj-ta"
               value={tahunAjaran}
               onChange={(e) => onChangeTahunAjaran(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             >
               {tahunAjaranOptions.map((ta) => (
                 <option key={ta} value={ta}>
@@ -218,7 +262,7 @@ export function LpjView({
               id="lpj-mode"
               value={mode}
               onChange={(e) => setMode(e.target.value as LpjMode)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             >
               <option value="penuh">Tahun Ajaran Penuh</option>
               <option value="semester">Semesteran</option>
@@ -236,7 +280,7 @@ export function LpjView({
                   id="lpj-bulan"
                   value={effectiveBulanTahun}
                   onChange={(e) => setBulanTahun(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
                 >
                   {daftarBulan.map((ym) => (
                     <option key={ym} value={ym}>
@@ -254,7 +298,7 @@ export function LpjView({
                   id="lpj-sem"
                   value={semester}
                   onChange={(e) => setSemester(e.target.value as 'ganjil' | 'genap')}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
                 >
                   <option value="ganjil">Semester Ganjil (Jul–Des)</option>
                   <option value="genap">Semester Genap (Jan–Jun)</option>
@@ -263,7 +307,7 @@ export function LpjView({
             ) : (
               <>
                 <span className="block text-xs font-medium text-slate-600">Cakupan Data</span>
-                <div className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600">
+                <div className="mt-1 rounded-lg border border-blue-900/15 bg-blue-50/50 px-3 py-2 text-sm text-[#0f295c]">
                   Seluruh transaksi TA {tahunAjaran}
                 </div>
               </>
@@ -280,7 +324,7 @@ export function LpjView({
               value={kota}
               onChange={(e) => setKota(e.target.value)}
               placeholder="Sendang Agung"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
 
@@ -293,16 +337,16 @@ export function LpjView({
               type="date"
               value={tanggalLaporan}
               onChange={(e) => setTanggalLaporan(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* Lembar Dokumen LPJ A4 */}
-      <article className="lpj-print-sheet mx-auto max-w-4xl rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xs sm:p-10">
-        {/* a. KOP LAPORAN */}
-        <header className="border-b-2 border-slate-900 pb-4">
+      <article className="lpj-print-sheet mx-auto max-w-4xl rounded-xl border border-amber-400/40 bg-white p-5 text-slate-900 shadow-sm sm:p-10">
+        {/* a. KOP RESMI SMK MA'ARIF 1 SENDANG AGUNG */}
+        <header className="border-b-4 border-double border-slate-900 pb-4">
           <div className="flex items-center justify-center gap-4">
             {logoSignedUrl && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -310,26 +354,35 @@ export function LpjView({
                 src={logoSignedUrl}
                 alt={`Logo ${pengaturan.nama_sekolah}`}
                 referrerPolicy="no-referrer"
-                className="h-16 w-16 shrink-0 object-contain"
+                className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
               />
             )}
             <div className="text-center">
-              <p className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
-                {pengaturan.nama_organisasi}
+              <p className="text-[11px] font-bold tracking-wider text-slate-800 uppercase sm:text-xs">
+                LEMBAGA PENDIDIKAN MA&rsquo;ARIF NAHDLATUL ULAMA
               </p>
-              <h2 className="text-lg font-bold tracking-tight text-slate-950 uppercase sm:text-xl">
+              <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-slate-950 uppercase sm:text-2xl">
                 {pengaturan.nama_sekolah}
               </h2>
-              <h3 className="mt-1 text-sm font-bold text-slate-900 sm:text-base">
-                LAPORAN PERTANGGUNGJAWABAN KEUANGAN KOMITE
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-700">
-                Periode: <strong>{bku.labelPeriode}</strong> · Tahun Ajaran:{' '}
-                <strong>{tahunAjaran}</strong>
+              <p className="mt-0.5 text-xs font-bold tracking-wide text-amber-800 uppercase sm:text-sm">
+                {pengaturan.nama_organisasi}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-600">
+                Kecamatan Sendang Agung, Kabupaten Lampung Tengah, Provinsi Lampung
               </p>
             </div>
           </div>
         </header>
+
+        <div className="mt-4 text-center">
+          <h3 className="text-sm font-bold tracking-wide text-slate-950 uppercase sm:text-base">
+            LAPORAN PERTANGGUNGJAWABAN KEUANGAN KOMITE
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-700">
+            Periode: <strong>{bku.labelPeriode}</strong> · Tahun Ajaran:{' '}
+            <strong>{tahunAjaran}</strong>
+          </p>
+        </div>
 
         {/* b. I. RINGKASAN KEUANGAN & i. TERBILANG */}
         <section className="mt-6 space-y-2.5">

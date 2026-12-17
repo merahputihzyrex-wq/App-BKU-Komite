@@ -11,15 +11,15 @@ export function ConfigMissingScreen({
   hasAnonKey: boolean;
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-      <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#07152e] via-[#0e2654] to-[#061024] p-4">
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-amber-300/40 bg-gradient-to-b from-white via-[#f8fbff] to-[#fdf9ed] p-6 shadow-2xl sm:p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d2452] to-[#173d87] text-amber-300 ring-1 ring-amber-400/45">
             <Settings2 className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Konfigurasi belum lengkap</h1>
-            <p className="text-sm text-slate-500">
+            <h1 className="text-xl font-bold text-[#0b1d3d]">Konfigurasi belum lengkap</h1>
+            <p className="text-sm font-medium text-amber-700">
               BKU Komite · SMK Ma&apos;arif 1 Sendang Agung
             </p>
           </div>

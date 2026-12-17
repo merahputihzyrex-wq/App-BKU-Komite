@@ -252,9 +252,9 @@ function AuthenticatedWorkspace({ config }: { config: SupabaseConfig }) {
 
   if (!authReady || roleLoading) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#150a26] via-[#241142] to-[#120821] p-4">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#07152e] via-[#0e2654] to-[#061024] p-4">
         <Loader2 className="h-7 w-7 animate-spin text-amber-300" />
-        <p className="text-sm font-medium text-amber-100/85">Memuat aplikasi BKU Komite...</p>
+        <p className="text-sm font-medium text-amber-100/90">Memuat aplikasi BKU Komite...</p>
       </main>
     );
   }
@@ -308,7 +308,7 @@ function AuthenticatedWorkspace({ config }: { config: SupabaseConfig }) {
         onSignOut={handleSignOut}
       >
         {dataLoading && kategoriList.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-white">
+          <div className="rounded-xl border border-amber-400/35 bg-gradient-to-b from-white to-[#f8fbff] shadow-xs">
             <TableSkeleton rows={7} />
           </div>
         ) : (
@@ -364,10 +364,12 @@ function AuthenticatedWorkspace({ config }: { config: SupabaseConfig }) {
                 tahunAjaranOptions={tahunAjaranOptions}
                 onChangeTahunAjaran={handleChangeTahunAjaran}
                 pengaturan={pengaturan}
+                logoSignedUrl={logoSignedUrl}
                 saldoAwalList={saldoAwalList}
                 pemasukanList={pemasukanList}
                 pengeluaranList={pengeluaranList}
                 kategoriList={kategoriList}
+                onNotify={notify}
               />
             )}
 

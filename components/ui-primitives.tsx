@@ -26,12 +26,12 @@ export function ToastViewport({
           <div
             key={t.id}
             role="status"
-            className={`flex items-start gap-3 rounded-lg border p-3.5 shadow-md transition-opacity ${
+            className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-lg backdrop-blur-md transition-opacity ${
               isError
-                ? 'border-red-200 bg-white text-slate-900'
+                ? 'border-red-200 bg-white/95 text-slate-900'
                 : isSuccess
-                  ? 'border-emerald-200 bg-white text-slate-900'
-                  : 'border-slate-200 bg-white text-slate-900'
+                  ? 'border-amber-300/70 bg-gradient-to-br from-white via-[#f8fbff] to-[#fffbeb] text-slate-900'
+                  : 'border-blue-200/80 bg-gradient-to-br from-white to-[#f2f7ff] text-slate-900'
             }`}
           >
             {isError ? (
@@ -39,10 +39,10 @@ export function ToastViewport({
             ) : isSuccess ? (
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
             ) : (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#3b1d6b]" />
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#163a82]" />
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-slate-900">{t.title}</p>
+              <p className="text-sm font-semibold text-[#0b1d3d]">{t.title}</p>
               {t.description && (
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{t.description}</p>
               )}
@@ -51,7 +51,7 @@ export function ToastViewport({
               type="button"
               onClick={() => onDismiss(t.id)}
               aria-label="Tutup notifikasi"
-              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="rounded p-1 text-slate-400 hover:bg-blue-50 hover:text-[#0f295c]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -89,22 +89,22 @@ export function ModalDialog({
   if (!open) return null;
 
   return (
-    <div className="no-print fixed inset-0 z-40 flex items-center justify-center bg-[#140a24]/55 p-4 backdrop-blur-xs">
+    <div className="no-print fixed inset-0 z-40 flex items-center justify-center bg-[#061229]/60 p-4 backdrop-blur-xs">
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-xl border border-amber-400/25 bg-white/95 shadow-2xl backdrop-blur-xl`}
+        className={`flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-xl border border-amber-400/40 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf0] shadow-2xl backdrop-blur-xl`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-purple-950/10 bg-gradient-to-r from-[#241142] to-[#35195e] px-5 py-4 text-white">
+        <div className="flex items-start justify-between gap-4 border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#133370] to-[#0e2657] px-5 py-4 text-white">
           <div className="min-w-0">
             <h2 className="text-base font-semibold text-amber-50">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-amber-200/80">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 text-xs text-amber-200/85">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup jendela"
-            className="rounded-lg p-1.5 text-purple-200/80 transition-colors hover:bg-white/10 hover:text-amber-200"
+            className="rounded-lg p-1.5 text-blue-200/85 transition-colors hover:bg-white/10 hover:text-amber-200"
           >
             <X className="h-4 w-4" />
           </button>
@@ -146,7 +146,7 @@ export function ConfirmDialog({
           type="button"
           disabled={loading}
           onClick={onCancel}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-lg border border-blue-950/15 bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-700 hover:bg-blue-50/60 disabled:opacity-50"
         >
           {cancelLabel}
         </button>
@@ -157,7 +157,7 @@ export function ConfirmDialog({
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors disabled:opacity-50 ${
             variant === 'danger'
               ? 'bg-red-600 hover:bg-red-700'
-              : 'bg-[#2e1554] ring-1 ring-amber-400/30 hover:bg-[#3b1d6b]'
+              : 'bg-gradient-to-r from-[#0e2759] to-[#19418f] ring-1 ring-amber-400/40 hover:from-[#133270] hover:to-[#204fa8]'
           }`}
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -191,10 +191,10 @@ export function RupiahInput({
         className={`flex items-center rounded-lg border bg-white transition-colors focus-within:ring-2 ${
           error
             ? 'border-red-400 focus-within:border-red-500 focus-within:ring-red-500/20'
-            : 'border-slate-300 focus-within:border-[#4c2488] focus-within:ring-[#4c2488]/20'
+            : 'border-blue-950/20 focus-within:border-[#1d4ed8] focus-within:ring-[#1d4ed8]/20'
         } ${disabled ? 'bg-slate-100 opacity-70' : ''}`}
       >
-        <span className="pl-3.5 text-sm font-medium text-slate-500 select-none">Rp</span>
+        <span className="pl-3.5 text-sm font-medium text-[#163a82]/80 select-none">Rp</span>
         <input
           id={id}
           type="text"
@@ -220,7 +220,7 @@ export function TableSkeleton({ rows = 5 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-10 w-full animate-pulse rounded-md bg-slate-100"
+          className="h-10 w-full animate-pulse rounded-md bg-blue-900/[0.06]"
         />
       ))}
     </div>

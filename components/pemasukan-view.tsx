@@ -254,7 +254,7 @@ export function PemasukanView({
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
             Data Pemasukan
           </h1>
           <p className="mt-0.5 text-sm text-slate-600">
@@ -265,9 +265,9 @@ export function PemasukanView({
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white hover:bg-[#3a1a69]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8]"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-amber-300" />
             Tambah Pemasukan
           </button>
         )}
@@ -275,28 +275,28 @@ export function PemasukanView({
 
       {/* Ringkasan Hasil Filter */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Pemasukan Komite (Terfilter)</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-amber-400/35 bg-gradient-to-br from-white via-[#f7faff] to-[#eef4ff] px-4 py-3.5 shadow-2xs">
+          <p className="text-xs font-medium text-[#0f295c]">Pemasukan Komite (Terfilter)</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-[#0b1d3d] tabular-nums">
             {formatRupiah(filteredSummary.komite)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Pemasukan Seragam (Terfilter)</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-amber-400/35 bg-gradient-to-br from-white via-[#fafcff] to-[#fdf7e8] px-4 py-3.5 shadow-2xs">
+          <p className="text-xs font-medium text-[#0f295c]">Pemasukan Seragam (Terfilter)</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-[#0b1d3d] tabular-nums">
             {formatRupiah(filteredSummary.seragam)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Total Pemasukan ({filteredList.length} transaksi)</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-emerald-800 tabular-nums">
+        <div className="rounded-xl border border-amber-400/50 bg-gradient-to-br from-[#0a1e46] via-[#123270] to-[#081530] px-4 py-3.5 text-white shadow-2xs">
+          <p className="text-xs font-medium text-amber-300">Total Pemasukan ({filteredList.length} transaksi)</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-amber-50 tabular-nums">
             {formatRupiah(filteredSummary.total)}
           </p>
         </div>
       </div>
 
       {/* Baris Filter & Pencarian */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-amber-400/35 bg-gradient-to-r from-white via-[#f8fbff] to-[#fdfaf0] p-4 shadow-2xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative sm:col-span-2 lg:col-span-1">
             <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
@@ -306,7 +306,7 @@ export function PemasukanView({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari no. bukti / keterangan..."
               aria-label="Cari pemasukan"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="w-full rounded-lg border border-blue-950/20 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
 
@@ -314,7 +314,7 @@ export function PemasukanView({
             aria-label="Filter Tahun Ajaran"
             value={tahunAjaran}
             onChange={(e) => onChangeTahunAjaran(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             {tahunAjaranOptions.map((ta) => (
               <option key={ta} value={ta}>
@@ -327,7 +327,7 @@ export function PemasukanView({
             aria-label="Filter Bulan"
             value={filterBulan}
             onChange={(e) => setFilterBulan(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="all">Semua Bulan</option>
             {NAMA_BULAN.map((nama, idx) => {
@@ -344,7 +344,7 @@ export function PemasukanView({
             aria-label="Filter Sumber Dana"
             value={filterSumber}
             onChange={(e) => setFilterSumber(e.target.value as 'all' | SumberDana)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="all">Semua Sumber Dana</option>
             <option value="komite">Komite</option>
@@ -355,7 +355,7 @@ export function PemasukanView({
             aria-label="Urutkan Pemasukan"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="tanggal_desc">Urut: Tanggal Terbaru</option>
             <option value="tanggal_asc">Urut: Tanggal Terlama</option>
@@ -367,7 +367,7 @@ export function PemasukanView({
       </div>
 
       {/* Tabel Pemasukan */}
-      <div className="rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
         {filteredList.length === 0 ? (
           <div className="p-10 text-center">
             <p className="text-sm font-medium text-slate-700">Tidak ada data pemasukan</p>
@@ -380,9 +380,9 @@ export function PemasukanView({
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-xs font-semibold text-white hover:bg-[#3a1a69]"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-xs font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8]"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5 text-amber-300" />
                 Catat Pemasukan Pertama
               </button>
             )}
@@ -390,7 +390,7 @@ export function PemasukanView({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <thead className="border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] text-xs font-semibold text-amber-50">
                 <tr>
                   <th className="w-12 px-4 py-3">No</th>
                   <th className="px-4 py-3">Tanggal</th>
@@ -401,16 +401,16 @@ export function PemasukanView({
                   {isAdmin && <th className="w-28 px-4 py-3 text-right">Aksi</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-blue-900/10">
                 {filteredList.map((item, idx) => (
-                  <tr key={String(item.id)} className="hover:bg-slate-50/80">
+                  <tr key={String(item.id)} className="hover:bg-blue-50/50">
                     <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs text-slate-500 tabular-nums">
                       {idx + 1}
                     </td>
                     <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-700">
                       {formatTanggalIndonesia(item.tanggal)}
                     </td>
-                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-slate-900">
+                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-[#0f295c]">
                       {item.nomor_bukti}
                     </td>
                     <td className="px-4 py-3 text-xs font-medium text-slate-800">
@@ -419,7 +419,7 @@ export function PemasukanView({
                     <td className="px-4 py-3 text-slate-700">
                       {item.keterangan || <span className="text-slate-400">Pemasukan</span>}
                     </td>
-                    <td className="px-4 py-3 text-right font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-emerald-700 tabular-nums">
+                    <td className="px-4 py-3 text-right font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-[#1d4ed8] tabular-nums">
                       {formatRupiah(item.jumlah)}
                     </td>
                     {isAdmin && (
@@ -480,7 +480,7 @@ export function PemasukanView({
                   className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                     fieldErrors.tanggal
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#4c2488]'
+                      : 'border-blue-950/20 focus:border-[#1d4ed8]'
                   }`}
                 />
                 {fieldErrors.tanggal && (
@@ -501,7 +501,7 @@ export function PemasukanView({
                   className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:outline-none ${
                     fieldErrors.nomorBukti
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#4c2488]'
+                      : 'border-blue-950/20 focus:border-[#1d4ed8]'
                   }`}
                 />
                 {fieldErrors.nomorBukti && (
@@ -521,7 +521,7 @@ export function PemasukanView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                   fieldErrors.sumber
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               >
                 <option value="komite">Komite</option>
@@ -557,25 +557,25 @@ export function PemasukanView({
                 value={keterangan}
                 onChange={(e) => setKeterangan(e.target.value)}
                 placeholder="Contoh: Setoran tahap 1 dari bendahara kelas"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-blue-900/10 pt-4">
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-blue-950/20 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50/60"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-sm font-semibold text-white hover:bg-[#3a1a69] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-sm font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
               >
-                {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+                {saving && <Loader2 className="h-4 w-4 animate-spin text-amber-300" />}
                 {saving ? 'Menyimpan...' : 'Simpan Pemasukan'}
               </button>
             </div>

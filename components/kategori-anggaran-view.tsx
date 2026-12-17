@@ -225,7 +225,7 @@ export function KategoriAnggaranView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
           Kategori dan Anggaran
         </h1>
         <p className="mt-0.5 text-sm text-slate-600">
@@ -234,11 +234,11 @@ export function KategoriAnggaranView({
       </div>
 
       {/* Bagian 1: Master Kategori */}
-      <section className="rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
+        <div className="flex flex-col justify-between gap-3 border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] px-5 py-4 text-white sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Daftar Kategori Pengeluaran</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-base font-semibold text-amber-50">Daftar Kategori Pengeluaran</h2>
+            <p className="text-xs text-blue-200/85">
               Kategori yang sudah pernah dipakai pada transaksi pengeluaran hanya dapat dinonaktifkan,
               tidak boleh dihapus.
             </p>
@@ -246,16 +246,16 @@ export function KategoriAnggaranView({
           <button
             type="button"
             onClick={openCreateKat}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-[#3a1a69]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400/20 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-amber-50 ring-1 ring-amber-300/50 hover:bg-amber-400/30"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 text-amber-300" />
             Tambah Kategori
           </button>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-blue-900/10 bg-[#eaf1fb] text-xs font-semibold text-[#0f295c]">
               <tr>
                 <th className="w-24 px-4 py-3">Kode</th>
                 <th className="px-4 py-3">Nama Kategori</th>
@@ -327,14 +327,14 @@ export function KategoriAnggaranView({
       </section>
 
       {/* Bagian 2: Anggaran per Kategori (RKAS/RAPBK) */}
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
         <form onSubmit={handleSaveAllAnggaran}>
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] px-5 py-4 text-white sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-amber-50">
                 Pagu Anggaran per Kategori (RKAS / RAPBK)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-blue-200/85">
                 Tentukan alokasi anggaran untuk setiap kategori pada tahun ajaran terpilih (minimal Rp 0)
               </p>
             </div>
@@ -343,10 +343,10 @@ export function KategoriAnggaranView({
                 aria-label="Pilih Tahun Ajaran Anggaran"
                 value={tahunAjaran}
                 onChange={(e) => onChangeTahunAjaran(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="rounded-lg border border-amber-300/35 bg-white/10 px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-amber-50 focus:border-amber-300 focus:outline-none"
               >
                 {tahunAjaranOptions.map((ta) => (
-                  <option key={ta} value={ta}>
+                  <option key={ta} value={ta} className="bg-[#0a1c40] text-amber-50">
                     TA {ta}
                   </option>
                 ))}
@@ -354,12 +354,12 @@ export function KategoriAnggaranView({
               <button
                 type="submit"
                 disabled={savingAnggaran}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-[#3a1a69] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-amber-400/20 px-4 py-2 text-xs font-semibold whitespace-nowrap text-amber-50 ring-1 ring-amber-300/50 hover:bg-amber-400/30 disabled:opacity-60"
               >
                 {savingAnggaran ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
                 ) : (
-                  <Save className="h-3.5 w-3.5" />
+                  <Save className="h-3.5 w-3.5 text-amber-300" />
                 )}
                 {savingAnggaran ? 'Menyimpan...' : 'Simpan Anggaran'}
               </button>
@@ -368,7 +368,7 @@ export function KategoriAnggaranView({
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <thead className="border-b border-blue-900/10 bg-[#eaf1fb] text-xs font-semibold text-[#0f295c]">
                 <tr>
                   <th className="w-20 px-4 py-3">Kode</th>
                   <th className="px-4 py-3">Nama Kategori</th>
@@ -420,12 +420,12 @@ export function KategoriAnggaranView({
                   );
                 })}
               </tbody>
-              <tfoot className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900">
+              <tfoot className="border-t border-blue-900/15 bg-gradient-to-r from-[#eaf1fb] to-[#fdf6e2] font-semibold text-[#0b1d3d]">
                 <tr>
                   <td colSpan={2} className="px-4 py-3 text-right text-xs">
                     Total Pagu Anggaran ({tahunAjaran})
                   </td>
-                  <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-sm font-bold text-[#2b134f] tabular-nums">
+                  <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-sm font-bold text-[#0f295c] tabular-nums">
                     {formatRupiah(totalDraftAnggaran)}
                   </td>
                   <td colSpan={2} />
@@ -462,7 +462,7 @@ export function KategoriAnggaranView({
               className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:outline-none ${
                 katErrors.kode
                   ? 'border-red-400 focus:border-red-500'
-                  : 'border-slate-300 focus:border-[#4c2488]'
+                  : 'border-blue-950/20 focus:border-[#1d4ed8]'
               }`}
             />
             {katErrors.kode && <p className="mt-1 text-xs text-red-600">{katErrors.kode}</p>}
@@ -481,7 +481,7 @@ export function KategoriAnggaranView({
               className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                 katErrors.nama
                   ? 'border-red-400 focus:border-red-500'
-                  : 'border-slate-300 focus:border-[#4c2488]'
+                  : 'border-blue-950/20 focus:border-[#1d4ed8]'
               }`}
             />
             {katErrors.nama && <p className="mt-1 text-xs text-red-600">{katErrors.nama}</p>}
@@ -492,26 +492,26 @@ export function KategoriAnggaranView({
               type="checkbox"
               checked={aktif}
               onChange={(e) => setAktif(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-emerald-800 focus:ring-emerald-700"
+              className="h-4 w-4 rounded border-blue-950/25 text-[#163a82] focus:ring-[#1d4ed8]"
             />
             Kategori aktif (muncul pada pilihan form pengeluaran)
           </label>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-blue-900/10 pt-4">
             <button
               type="button"
               disabled={savingKat}
               onClick={() => setKatModalOpen(false)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-blue-950/20 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50/60"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={savingKat}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-sm font-semibold text-white hover:bg-[#3a1a69] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-sm font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
             >
-              {savingKat && <Loader2 className="h-4 w-4 animate-spin" />}
+              {savingKat && <Loader2 className="h-4 w-4 animate-spin text-amber-300" />}
               Simpan Kategori
             </button>
           </div>

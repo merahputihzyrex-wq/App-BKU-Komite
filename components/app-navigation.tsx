@@ -78,45 +78,45 @@ export function AppNavigationShell({
   };
 
   return (
-    <div className="flex min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#f8f7fc]">
-      {/* Sidebar Desktop Glassy Ungu Tua Keemasan */}
-      <aside className="no-print relative hidden w-64 shrink-0 flex-col overflow-hidden border-r border-amber-300/20 bg-gradient-to-b from-[#1e0f38]/95 via-[#170b2c]/93 to-[#110722]/96 text-purple-50 shadow-[8px_0_32px_-12px_rgba(17,7,34,0.45)] backdrop-blur-2xl lg:flex">
-        {/* Pendar cahaya kaca dekoratif di balik lapisan kaca */}
+    <div className="flex min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-gradient-to-br from-[#eef4fc] via-[#f4f7fc] to-[#faf6eb]">
+      {/* Sidebar Desktop Glassy Biru Tua Keemasan */}
+      <aside className="no-print relative hidden w-64 shrink-0 flex-col overflow-hidden border-r border-amber-300/25 bg-gradient-to-b from-[#0b1f47]/95 via-[#091838]/94 to-[#061026]/97 text-blue-50 shadow-[8px_0_32px_-12px_rgba(6,16,38,0.45)] backdrop-blur-2xl lg:flex">
+        {/* Pendar cahaya kaca dekoratif Biru Safir & Emas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-amber-400/16 blur-3xl"
+          className="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-amber-400/18 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-40px] bottom-16 h-64 w-64 rounded-full bg-purple-500/20 blur-3xl"
+          className="pointer-events-none absolute right-[-40px] bottom-16 h-64 w-64 rounded-full bg-blue-500/22 blur-3xl"
         />
 
         {/* Identitas Aplikasi */}
-        <div className="relative z-10 flex items-center gap-3 border-b border-white/10 px-5 py-4">
+        <div className="relative z-10 flex items-center gap-3 border-b border-amber-300/15 px-5 py-4">
           {logoSignedUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={logoSignedUrl}
               alt={pengaturan.nama_sekolah}
               referrerPolicy="no-referrer"
-              className="h-9 w-9 shrink-0 rounded-lg bg-white/90 p-0.5 object-contain ring-1 ring-amber-300/40"
+              className="h-9 w-9 shrink-0 rounded-lg bg-white/95 object-contain p-0.5 ring-1 ring-amber-300/50"
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400/25 to-amber-500/10 text-amber-300 shadow-inner ring-1 ring-amber-300/40 backdrop-blur-md">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400/28 to-amber-500/10 text-amber-300 shadow-inner ring-1 ring-amber-300/45 backdrop-blur-md">
               <BookOpenCheck className="h-5 w-5" />
             </div>
           )}
           <div className="min-w-0">
             <p className="truncate text-sm font-bold tracking-wide text-amber-50">BKU Komite</p>
-            <p className="truncate text-xs text-amber-200/75">{pengaturan.nama_sekolah}</p>
+            <p className="truncate text-xs text-amber-200/80">{pengaturan.nama_sekolah}</p>
           </div>
         </div>
 
         {/* Pemilih Tahun Ajaran Glassy */}
-        <div className="relative z-10 border-b border-white/10 px-4 py-3.5">
+        <div className="relative z-10 border-b border-amber-300/15 px-4 py-3.5">
           <label
             htmlFor="sidebar-tahun-ajaran"
-            className="flex items-center gap-1.5 text-xs font-medium text-amber-200/80"
+            className="flex items-center gap-1.5 text-xs font-medium text-amber-200/85"
           >
             <Calendar className="h-3.5 w-3.5 text-amber-300" />
             Tahun Ajaran
@@ -125,10 +125,10 @@ export function AppNavigationShell({
             id="sidebar-tahun-ajaran"
             value={tahunAjaran}
             onChange={(e) => onChangeTahunAjaran(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-amber-300/25 bg-white/[0.08] px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-amber-50 backdrop-blur-md transition-colors hover:bg-white/[0.12] focus:border-amber-300/60 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-amber-300/30 bg-white/[0.08] px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-amber-50 backdrop-blur-md transition-colors hover:bg-white/[0.13] focus:border-amber-300/70 focus:outline-none"
           >
             {tahunAjaranOptions.map((ta) => (
-              <option key={ta} value={ta} className="bg-[#1b0d33] text-amber-50">
+              <option key={ta} value={ta} className="bg-[#0a1c40] text-amber-50">
                 {ta} {ta === pengaturan.tahun_ajaran_aktif ? '(Aktif)' : ''}
               </option>
             ))}
@@ -151,21 +151,21 @@ export function AppNavigationShell({
                 className={`group relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-amber-100'
-                    : 'text-purple-100/75 hover:bg-white/[0.06] hover:text-white'
+                    : 'text-blue-100/80 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="desktopGlassNavIndicator"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl border border-amber-300/40 bg-gradient-to-r from-amber-400/24 via-amber-300/12 to-white/[0.05] shadow-[0_4px_20px_-4px_rgba(245,185,66,0.3),inset_0_1px_0_0_rgba(255,255,255,0.2)] backdrop-blur-md"
+                    className="absolute inset-0 rounded-xl border border-amber-300/45 bg-gradient-to-r from-amber-400/25 via-blue-400/15 to-white/[0.06] shadow-[0_4px_20px_-4px_rgba(245,185,66,0.28),inset_0_1px_0_0_rgba(255,255,255,0.22)] backdrop-blur-md"
                   />
                 )}
                 <Icon
                   className={`relative z-10 h-4 w-4 shrink-0 transition-colors ${
                     isActive
                       ? 'text-amber-300'
-                      : 'text-purple-300/70 group-hover:text-amber-200'
+                      : 'text-blue-300/75 group-hover:text-amber-200'
                   }`}
                 />
                 <span className="relative z-10 truncate">{item.label}</span>
@@ -175,12 +175,12 @@ export function AppNavigationShell({
         </nav>
 
         {/* Panel Pengguna Bawah Glassy */}
-        <div className="relative z-10 border-t border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
+        <div className="relative z-10 border-t border-amber-300/15 bg-white/[0.04] p-4 backdrop-blur-md">
           <div className="min-w-0">
             <p className="truncate text-xs font-medium text-amber-50">{userEmail}</p>
-            <p className="mt-0.5 text-xs text-purple-200/70">
+            <p className="mt-0.5 text-xs text-blue-200/75">
               Peran:{' '}
-              <span className="text-amber-300/90">
+              <span className="text-amber-300/95">
                 {role === 'admin' ? 'Admin Bendahara' : 'Pemeriksa (Viewer)'}
               </span>
             </p>
@@ -189,7 +189,7 @@ export function AppNavigationShell({
             type="button"
             whileTap={{ scale: 0.98 }}
             onClick={onSignOut}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/25 bg-white/[0.07] px-3 py-2 text-xs font-medium text-amber-100 backdrop-blur-md transition-colors hover:border-amber-300/45 hover:bg-amber-400/15"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-white/[0.08] px-3 py-2 text-xs font-medium text-amber-100 backdrop-blur-md transition-colors hover:border-amber-300/55 hover:bg-amber-400/15"
           >
             <LogOut className="h-3.5 w-3.5 text-amber-300" />
             Keluar
@@ -199,25 +199,25 @@ export function AppNavigationShell({
 
       {/* Area Utama */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar Glassy */}
-        <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-purple-950/10 bg-white/75 px-4 shadow-[0_4px_24px_-12px_rgba(30,14,56,0.12)] backdrop-blur-xl lg:px-6">
+        {/* Top Bar Glassy Biru Keemasan */}
+        <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-amber-500/25 bg-gradient-to-r from-[#0e2554]/92 via-[#13316e]/90 to-[#0d224d]/93 px-4 text-white shadow-[0_4px_24px_-12px_rgba(9,24,56,0.35)] backdrop-blur-xl lg:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <motion.button
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Buka menu navigasi"
-              className="rounded-lg border border-purple-950/15 bg-white/80 p-2 text-[#241142] shadow-2xs backdrop-blur-md hover:bg-purple-50 lg:hidden"
+              className="rounded-lg border border-amber-300/30 bg-white/10 p-2 text-amber-100 shadow-2xs backdrop-blur-md hover:bg-white/15 lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </motion.button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-sm">
-                <span className="hidden font-medium text-[#4a356b] sm:inline">BKU Komite</span>
-                <span className="hidden text-amber-500/70 sm:inline" aria-hidden="true">
+                <span className="hidden font-medium text-blue-200/85 sm:inline">BKU Komite</span>
+                <span className="hidden text-amber-400/80 sm:inline" aria-hidden="true">
                   /
                 </span>
-                <span className="truncate font-semibold text-[#1b0d33]">
+                <span className="truncate font-semibold text-amber-50">
                   {currentMenuObj?.label}
                 </span>
               </div>
@@ -230,22 +230,22 @@ export function AppNavigationShell({
               aria-label="Pilih Tahun Ajaran"
               value={tahunAjaran}
               onChange={(e) => onChangeTahunAjaran(e.target.value)}
-              className="rounded-lg border border-purple-950/15 bg-white/85 px-2.5 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#1b0d33] backdrop-blur-md focus:border-[#4c2488] focus:outline-none lg:hidden"
+              className="rounded-lg border border-amber-300/30 bg-white/10 px-2.5 py-1.5 font-[family-name:var(--font-mono)] text-xs font-semibold text-amber-50 backdrop-blur-md focus:border-amber-300 focus:outline-none lg:hidden"
             >
               {tahunAjaranOptions.map((ta) => (
-                <option key={ta} value={ta}>
+                <option key={ta} value={ta} className="bg-[#0a1c40] text-amber-50">
                   TA {ta}
                 </option>
               ))}
             </select>
 
-            <span className="hidden text-xs text-slate-500 md:inline">
+            <span className="hidden text-xs text-blue-100/80 md:inline">
               TA{' '}
-              <strong className="font-[family-name:var(--font-mono)] text-[#241142]">
+              <strong className="font-[family-name:var(--font-mono)] text-amber-200">
                 {tahunAjaran}
               </strong>
               {' · '}
-              <span className="font-medium text-amber-700">
+              <span className="font-medium text-amber-300">
                 {role === 'admin' ? 'Admin' : 'Viewer'}
               </span>
             </span>
@@ -256,15 +256,15 @@ export function AppNavigationShell({
               onClick={onRefresh}
               disabled={refreshing}
               title="Muat ulang data"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-purple-950/15 bg-white/85 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-[#241142] backdrop-blur-md transition-colors hover:border-amber-500/40 hover:bg-amber-50/50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/35 bg-white/10 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-amber-50 backdrop-blur-md transition-colors hover:border-amber-300/60 hover:bg-amber-400/15 disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-amber-600 ${refreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-amber-300 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Segarkan</span>
             </motion.button>
           </div>
         </header>
 
-        {/* Drawer Navigasi Mobile Glassy dengan Animasi Halus */}
+        {/* Drawer Navigasi Mobile Glassy Biru Keemasan */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <div className="no-print fixed inset-0 z-50 flex lg:hidden">
@@ -273,7 +273,7 @@ export function AppNavigationShell({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18 }}
-                className="fixed inset-0 bg-[#100620]/60 backdrop-blur-xs"
+                className="fixed inset-0 bg-[#050e21]/65 backdrop-blur-xs"
                 onClick={() => setMobileMenuOpen(false)}
               />
               <motion.div
@@ -281,23 +281,23 @@ export function AppNavigationShell({
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-                className="relative z-10 flex w-72 max-w-[85vw] flex-col overflow-hidden border-r border-amber-300/25 bg-gradient-to-b from-[#1e0f38]/92 via-[#170b2c]/92 to-[#110722]/96 text-purple-50 shadow-2xl backdrop-blur-2xl"
+                className="relative z-10 flex w-72 max-w-[85vw] flex-col overflow-hidden border-r border-amber-300/30 bg-gradient-to-b from-[#0b1f47]/94 via-[#091838]/94 to-[#061026]/97 text-blue-50 shadow-2xl backdrop-blur-2xl"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-16 -left-12 h-48 w-48 rounded-full bg-amber-400/18 blur-3xl"
                 />
 
-                <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-3.5">
+                <div className="relative z-10 flex items-center justify-between border-b border-amber-300/15 px-4 py-3.5">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-amber-50">BKU Komite</p>
-                    <p className="truncate text-xs text-amber-200/75">{pengaturan.nama_sekolah}</p>
+                    <p className="truncate text-xs text-amber-200/80">{pengaturan.nama_sekolah}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Tutup menu"
-                    className="rounded-lg p-1.5 text-purple-200 hover:bg-white/10 hover:text-amber-200"
+                    className="rounded-lg p-1.5 text-blue-200 hover:bg-white/10 hover:text-amber-200"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -316,19 +316,19 @@ export function AppNavigationShell({
                         className={`relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium whitespace-nowrap transition-colors ${
                           isActive
                             ? 'text-amber-100'
-                            : 'text-purple-100/80 hover:bg-white/[0.07] hover:text-white'
+                            : 'text-blue-100/80 hover:bg-white/[0.08] hover:text-white'
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="mobileGlassNavIndicator"
                             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-xl border border-amber-300/40 bg-gradient-to-r from-amber-400/24 via-amber-300/12 to-white/[0.05] backdrop-blur-md"
+                            className="absolute inset-0 rounded-xl border border-amber-300/45 bg-gradient-to-r from-amber-400/25 via-blue-400/15 to-white/[0.06] backdrop-blur-md"
                           />
                         )}
                         <Icon
                           className={`relative z-10 h-4 w-4 shrink-0 ${
-                            isActive ? 'text-amber-300' : 'text-purple-300/75'
+                            isActive ? 'text-amber-300' : 'text-blue-300/75'
                           }`}
                         />
                         <span className="relative z-10">{item.label}</span>
@@ -337,9 +337,9 @@ export function AppNavigationShell({
                   })}
                 </nav>
 
-                <div className="relative z-10 border-t border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
+                <div className="relative z-10 border-t border-amber-300/15 bg-white/[0.04] p-4 backdrop-blur-md">
                   <p className="truncate text-xs font-medium text-amber-50">{userEmail}</p>
-                  <p className="mt-0.5 text-xs text-purple-200/70">
+                  <p className="mt-0.5 text-xs text-blue-200/75">
                     Peran:{' '}
                     <span className="text-amber-300">
                       {role === 'admin' ? 'Admin Bendahara' : 'Pemeriksa (Viewer)'}
@@ -348,7 +348,7 @@ export function AppNavigationShell({
                   <button
                     type="button"
                     onClick={onSignOut}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/25 bg-white/[0.08] px-3 py-2 text-xs font-medium text-amber-100 hover:bg-amber-400/15"
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-white/[0.08] px-3 py-2 text-xs font-medium text-amber-100 hover:bg-amber-400/15"
                   >
                     <LogOut className="h-3.5 w-3.5 text-amber-300" />
                     Keluar

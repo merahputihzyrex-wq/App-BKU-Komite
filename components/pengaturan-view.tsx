@@ -309,7 +309,7 @@ export function PengaturanView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
           Pengaturan Sistem
         </h1>
         <p className="mt-0.5 text-sm text-slate-600">
@@ -318,15 +318,17 @@ export function PengaturanView({
       </div>
 
       {/* Bagian 1: Identitas Sekolah & Pejabat */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Identitas Sekolah &amp; Pejabat Penandatangan
-        </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Data ini ditampilkan pada kop surat serta lembar pengesahan Laporan Pertanggungjawaban (LPJ).
-        </p>
+      <section className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
+        <div className="border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] px-5 py-4 text-white sm:px-6">
+          <h2 className="text-base font-semibold text-amber-50">
+            Identitas Sekolah &amp; Pejabat Penandatangan
+          </h2>
+          <p className="mt-0.5 text-xs text-blue-200/85">
+            Data ini ditampilkan pada kop surat serta lembar pengesahan Laporan Pertanggungjawaban (LPJ).
+          </p>
+        </div>
 
-        <form onSubmit={handleSaveIdentitas} noValidate className="mt-5 space-y-4">
+        <form onSubmit={handleSaveIdentitas} noValidate className="space-y-4 p-5 sm:p-6">
           {formErrors.form && (
             <div className="rounded-lg border border-red-200 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-700">
               {formErrors.form}
@@ -346,7 +348,7 @@ export function PengaturanView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                   formErrors.namaSekolah
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               />
               {formErrors.namaSekolah && (
@@ -367,7 +369,7 @@ export function PengaturanView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                   formErrors.namaOrganisasi
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               />
               {formErrors.namaOrganisasi && (
@@ -385,7 +387,7 @@ export function PengaturanView({
                 value={namaKetua}
                 onChange={(e) => setNamaKetua(e.target.value)}
                 placeholder="Nama lengkap beserta gelar"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
@@ -399,7 +401,7 @@ export function PengaturanView({
                 value={namaBendahara}
                 onChange={(e) => setNamaBendahara(e.target.value)}
                 placeholder="Nama lengkap beserta gelar"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
@@ -413,7 +415,7 @@ export function PengaturanView({
                 value={namaKepsek}
                 onChange={(e) => setNamaKepsek(e.target.value)}
                 placeholder="Nama lengkap beserta gelar"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
@@ -427,7 +429,7 @@ export function PengaturanView({
                 value={nipKepsek}
                 onChange={(e) => setNipKepsek(e.target.value)}
                 placeholder="Kosongkan atau isi '-' bila tidak ada"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
@@ -444,7 +446,7 @@ export function PengaturanView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:outline-none ${
                   formErrors.tahunAktif
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               />
               {formErrors.tahunAktif && (
@@ -498,16 +500,16 @@ export function PengaturanView({
             </div>
           </div>
 
-          <div className="flex justify-end border-t border-slate-100 pt-4">
+          <div className="flex justify-end border-t border-blue-900/10 pt-4">
             <button
               type="submit"
               disabled={savingIdentitas || uploadingLogo}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3a1a69] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2.5 text-sm font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
             >
               {savingIdentitas ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin text-amber-300" />
               ) : (
-                <Save className="h-4 w-4" />
+                <Save className="h-4 w-4 text-amber-300" />
               )}
               {savingIdentitas ? 'Menyimpan...' : 'Simpan Pengaturan Sekolah'}
             </button>
@@ -516,13 +518,13 @@ export function PengaturanView({
       </section>
 
       {/* Bagian 2: Saldo Awal per Tahun Ajaran */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
+        <div className="flex flex-col justify-between gap-3 border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] px-5 py-4 text-white sm:flex-row sm:items-center sm:px-6">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-amber-50">
               Saldo Awal per Tahun Ajaran
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-blue-200/85">
               Saldo sisa tahun sebelumnya yang dibawa masuk ke awal tahun ajaran (minimal Rp 0)
             </p>
           </div>
@@ -532,10 +534,10 @@ export function PengaturanView({
               aria-label="Pilih Tahun Ajaran Saldo Awal"
               value={tahunAjaran}
               onChange={(e) => onChangeTahunAjaran(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="rounded-lg border border-amber-300/35 bg-white/10 px-3 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-amber-50 focus:border-amber-300 focus:outline-none"
             >
               {tahunAjaranOptions.map((ta) => (
-                <option key={ta} value={ta}>
+                <option key={ta} value={ta} className="bg-[#0a1c40] text-amber-50">
                   TA {ta}
                 </option>
               ))}
@@ -547,12 +549,12 @@ export function PengaturanView({
                 value={customTaInput}
                 onChange={(e) => setCustomTaInput(e.target.value)}
                 placeholder="Mis. 2024/2025"
-                className="w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-[family-name:var(--font-mono)] text-xs text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="w-28 rounded-lg border border-amber-300/35 bg-white/10 px-2.5 py-2 font-[family-name:var(--font-mono)] text-xs text-amber-50 placeholder:text-blue-200/60 focus:border-amber-300 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddCustomTahunAjaran}
-                className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                className="rounded-lg border border-amber-300/45 bg-amber-400/20 px-2.5 py-2 text-xs font-semibold text-amber-50 hover:bg-amber-400/30"
               >
                 Buka TA
               </button>
@@ -560,7 +562,7 @@ export function PengaturanView({
           </div>
         </div>
 
-        <form onSubmit={handleSaveSaldoAwal} noValidate className="mt-5 space-y-4">
+        <form onSubmit={handleSaveSaldoAwal} noValidate className="space-y-4 p-5 sm:p-6">
           {saldoErrors.form && (
             <div className="rounded-lg border border-red-200 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-700">
               {saldoErrors.form}
@@ -599,16 +601,16 @@ export function PengaturanView({
             </div>
           </div>
 
-          <div className="flex justify-end border-t border-slate-100 pt-4">
+          <div className="flex justify-end border-t border-blue-900/10 pt-4">
             <button
               type="submit"
               disabled={savingSaldo}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3a1a69] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2.5 text-sm font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
             >
               {savingSaldo ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin text-amber-300" />
               ) : (
-                <Save className="h-4 w-4" />
+                <Save className="h-4 w-4 text-amber-300" />
               )}
               {savingSaldo ? 'Menyimpan...' : `Simpan Saldo Awal (${tahunAjaran})`}
             </button>
@@ -617,25 +619,30 @@ export function PengaturanView({
       </section>
 
       {/* Bagian 3: Data Contoh & Unduh Backup JSON */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <h2 className="text-base font-semibold text-slate-900">Data Contoh &amp; Pencadangan (Backup)</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Gunakan data contoh berawalan kode bukti <code className="font-[family-name:var(--font-mono)]">CTH-</code>{' '}
-          untuk simulasi pada Tahun Ajaran <strong>{tahunAjaran}</strong>, atau unduh salinan penuh
-          seluruh tabel database dalam format JSON.
-        </p>
+      <section className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
+        <div className="border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] px-5 py-4 text-white sm:px-6">
+          <h2 className="text-base font-semibold text-amber-50">
+            Data Contoh &amp; Pencadangan (Backup)
+          </h2>
+          <p className="mt-0.5 text-xs text-blue-200/85">
+            Gunakan data contoh berawalan kode bukti{' '}
+            <code className="font-[family-name:var(--font-mono)] text-amber-200">CTH-</code> untuk
+            simulasi pada Tahun Ajaran <strong className="text-amber-200">{tahunAjaran}</strong>,
+            atau unduh salinan penuh seluruh tabel database dalam format JSON.
+          </p>
+        </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 p-5 sm:p-6">
           <button
             type="button"
             disabled={seeding}
             onClick={handleIsiDataContoh}
-            className="inline-flex items-center gap-2 rounded-lg border border-amber-400/70 bg-amber-50/90 px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[#2b134f] hover:bg-amber-100/80 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-amber-400/80 bg-amber-50 px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[#0c214a] hover:bg-amber-100/80 disabled:opacity-50"
           >
             {seeding ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin text-amber-700" />
             ) : (
-              <DatabaseBackup className="h-4 w-4" />
+              <DatabaseBackup className="h-4 w-4 text-amber-700" />
             )}
             {seeding ? 'Mengisi Data Contoh...' : 'Isi Data Contoh'}
           </button>
@@ -654,12 +661,12 @@ export function PengaturanView({
             type="button"
             disabled={downloadingBackup}
             onClick={handleUnduhBackup}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-blue-950/20 bg-white px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[#0f295c] hover:bg-blue-50/60 disabled:opacity-50"
           >
             {downloadingBackup ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#1d4ed8]" />
             ) : (
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4 text-[#1d4ed8]" />
             )}
             {downloadingBackup ? 'Menyiapkan Backup...' : 'Unduh Backup (.json)'}
           </button>

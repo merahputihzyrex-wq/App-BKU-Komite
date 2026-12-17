@@ -383,7 +383,7 @@ export function PengeluaranView({
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#0b1d3d] sm:text-2xl">
             Data Pengeluaran
           </h1>
           <p className="mt-0.5 text-sm text-slate-600">
@@ -394,9 +394,9 @@ export function PengeluaranView({
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white hover:bg-[#3a1a69]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8]"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-amber-300" />
             Tambah Pengeluaran
           </button>
         )}
@@ -404,37 +404,37 @@ export function PengeluaranView({
 
       {/* Kartu Ringkasan Saldo Tersedia & Pengeluaran Terfilter */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Sisa Saldo Komite Tersedia</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-amber-400/35 bg-gradient-to-br from-white via-[#f7faff] to-[#eef4ff] px-4 py-3.5 shadow-2xs">
+          <p className="text-xs font-medium text-[#0f295c]">Sisa Saldo Komite Tersedia</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-[#0b1d3d] tabular-nums">
             {formatRupiah(ringkasan.saldoKomite)}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
             Terpakai (filter): {formatRupiah(filteredSummary.komite)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Sisa Saldo Seragam Tersedia</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-amber-400/35 bg-gradient-to-br from-white via-[#fafcff] to-[#fdf7e8] px-4 py-3.5 shadow-2xs">
+          <p className="text-xs font-medium text-[#0f295c]">Sisa Saldo Seragam Tersedia</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-[#0b1d3d] tabular-nums">
             {formatRupiah(ringkasan.saldoSeragam)}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
             Terpakai (filter): {formatRupiah(filteredSummary.seragam)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-          <p className="text-xs text-slate-500">Total Pengeluaran ({filteredList.length} transaksi)</p>
-          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-red-600 tabular-nums">
+        <div className="rounded-xl border border-amber-400/50 bg-gradient-to-br from-[#0a1e46] via-[#123270] to-[#081530] px-4 py-3.5 text-white shadow-2xs">
+          <p className="text-xs font-medium text-amber-300">Total Pengeluaran ({filteredList.length} transaksi)</p>
+          <p className="mt-1 font-[family-name:var(--font-mono)] text-lg font-bold text-amber-50 tabular-nums">
             {formatRupiah(filteredSummary.total)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-blue-200/85">
             Total kas tersisa: {formatRupiah(ringkasan.totalKas)}
           </p>
         </div>
       </div>
 
       {/* Baris Filter & Pencarian */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-amber-400/35 bg-gradient-to-r from-white via-[#f8fbff] to-[#fdfaf0] p-4 shadow-2xs">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative sm:col-span-2 lg:col-span-2">
             <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
@@ -444,7 +444,7 @@ export function PengeluaranView({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari bukti, uraian, atau penerima..."
               aria-label="Cari pengeluaran"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+              className="w-full rounded-lg border border-blue-950/20 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
 
@@ -452,7 +452,7 @@ export function PengeluaranView({
             aria-label="Filter Tahun Ajaran"
             value={tahunAjaran}
             onChange={(e) => onChangeTahunAjaran(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             {tahunAjaranOptions.map((ta) => (
               <option key={ta} value={ta}>
@@ -465,7 +465,7 @@ export function PengeluaranView({
             aria-label="Filter Bulan"
             value={filterBulan}
             onChange={(e) => setFilterBulan(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="all">Semua Bulan</option>
             {NAMA_BULAN.map((nama, idx) => {
@@ -482,7 +482,7 @@ export function PengeluaranView({
             aria-label="Filter Kategori"
             value={filterKategori}
             onChange={(e) => setFilterKategori(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="all">Semua Kategori</option>
             {kategoriList.map((k) => (
@@ -497,7 +497,7 @@ export function PengeluaranView({
               aria-label="Filter Sumber Dana"
               value={filterSumber}
               onChange={(e) => setFilterSumber(e.target.value as 'all' | SumberDana)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#4c2488] focus:outline-none"
+              className="rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
             >
               <option value="all">Semua Sumber</option>
               <option value="komite">Komite</option>
@@ -506,7 +506,7 @@ export function PengeluaranView({
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+        <div className="mt-3 flex items-center justify-between border-t border-blue-900/10 pt-3">
           <span className="text-xs text-slate-500">
             Menampilkan {filteredList.length} dari {pengeluaranList.length} pengeluaran
           </span>
@@ -514,7 +514,7 @@ export function PengeluaranView({
             aria-label="Urutkan Pengeluaran"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#4c2488] focus:outline-none"
+            className="rounded-lg border border-blue-950/20 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="tanggal_desc">Urut: Tanggal Terbaru</option>
             <option value="tanggal_asc">Urut: Tanggal Terlama</option>
@@ -526,7 +526,7 @@ export function PengeluaranView({
       </div>
 
       {/* Tabel Pengeluaran */}
-      <div className="rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-white via-[#f9fbff] to-[#fdfaf1] shadow-2xs">
         {filteredList.length === 0 ? (
           <div className="p-10 text-center">
             <p className="text-sm font-medium text-slate-700">Tidak ada data pengeluaran</p>
@@ -539,9 +539,9 @@ export function PengeluaranView({
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-xs font-semibold text-white hover:bg-[#3a1a69]"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-xs font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8]"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5 text-amber-300" />
                 Catat Pengeluaran Pertama
               </button>
             )}
@@ -549,7 +549,7 @@ export function PengeluaranView({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <thead className="border-b border-amber-400/30 bg-gradient-to-r from-[#0c214a] via-[#143676] to-[#0e2657] text-xs font-semibold text-amber-50">
                 <tr>
                   <th className="w-10 px-4 py-3">No</th>
                   <th className="px-4 py-3">Tanggal</th>
@@ -562,22 +562,22 @@ export function PengeluaranView({
                   {isAdmin && <th className="w-24 px-4 py-3 text-right">Aksi</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-blue-900/10">
                 {filteredList.map((item, idx) => {
                   const kat = katMap.get(String(item.kategori_id));
                   return (
-                    <tr key={String(item.id)} className="hover:bg-slate-50/80">
+                    <tr key={String(item.id)} className="hover:bg-blue-50/50">
                       <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs text-slate-500 tabular-nums">
                         {idx + 1}
                       </td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-700">
                         {formatTanggalIndonesia(item.tanggal)}
                       </td>
-                      <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-slate-900">
+                      <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-[#0f295c]">
                         {item.nomor_bukti}
                       </td>
                       <td className="px-4 py-3 text-xs text-slate-700">
-                        <span className="font-[family-name:var(--font-mono)] font-semibold text-slate-900">
+                        <span className="font-[family-name:var(--font-mono)] font-semibold text-[#163a82]">
                           {kat?.kode || '-'}
                         </span>
                         {kat?.nama ? ` · ${kat.nama}` : ''}
@@ -606,16 +606,16 @@ export function PengeluaranView({
                           <button
                             type="button"
                             onClick={() => handleViewBukti(item)}
-                            className="inline-flex items-center gap-1 font-medium text-[#3b1c6b] hover:underline"
+                            className="inline-flex items-center gap-1 font-medium text-[#163a82] hover:underline"
                           >
-                            <ImageIcon className="h-3.5 w-3.5" />
+                            <ImageIcon className="h-3.5 w-3.5 text-amber-600" />
                             Lihat
                           </button>
                         ) : (
                           <span className="text-slate-400">-</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-red-600 tabular-nums">
+                      <td className="px-4 py-3 text-right font-[family-name:var(--font-mono)] text-xs font-semibold whitespace-nowrap text-amber-700 tabular-nums">
                         {formatRupiah(item.jumlah)}
                       </td>
                       {isAdmin && (
@@ -678,7 +678,7 @@ export function PengeluaranView({
                   className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                     fieldErrors.tanggal
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#4c2488]'
+                      : 'border-blue-950/20 focus:border-[#1d4ed8]'
                   }`}
                 />
                 {fieldErrors.tanggal && (
@@ -699,7 +699,7 @@ export function PengeluaranView({
                   className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-slate-900 focus:outline-none ${
                     fieldErrors.nomorBukti
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#4c2488]'
+                      : 'border-blue-950/20 focus:border-[#1d4ed8]'
                   }`}
                 />
                 {fieldErrors.nomorBukti && (
@@ -709,7 +709,7 @@ export function PengeluaranView({
             </div>
 
             {/* Sumber Dana + Informasi Sisa Saldo Real-time */}
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+            <div className="rounded-lg border border-amber-400/35 bg-gradient-to-r from-[#eef4ff] via-white to-[#fef9eb] p-3.5">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-center">
                 <div>
                   <label htmlFor="out-sumber" className="block text-xs font-medium text-slate-700">
@@ -719,7 +719,7 @@ export function PengeluaranView({
                     id="out-sumber"
                     value={sumber}
                     onChange={(e) => setSumber(e.target.value as SumberDana)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
                   >
                     <option value="komite">Komite</option>
                     <option value="seragam">Seragam</option>
@@ -732,7 +732,7 @@ export function PengeluaranView({
                   </p>
                   <p
                     className={`mt-1 font-[family-name:var(--font-mono)] text-base font-bold tabular-nums ${
-                      jumlah > sisaSaldoDipilih ? 'text-red-600' : 'text-[#3b1c6b]'
+                      jumlah > sisaSaldoDipilih ? 'text-red-600' : 'text-[#0f295c]'
                     }`}
                   >
                     {formatRupiah(sisaSaldoDipilih)}
@@ -757,7 +757,7 @@ export function PengeluaranView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                   fieldErrors.kategori
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               >
                 <option value="">-- Pilih Kategori --</option>
@@ -785,7 +785,7 @@ export function PengeluaranView({
                 className={`mt-1.5 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none ${
                   fieldErrors.uraian
                     ? 'border-red-400 focus:border-red-500'
-                    : 'border-slate-300 focus:border-[#4c2488]'
+                    : 'border-blue-950/20 focus:border-[#1d4ed8]'
                 }`}
               />
               {fieldErrors.uraian && (
@@ -822,7 +822,7 @@ export function PengeluaranView({
                   id="out-metode"
                   value={metode}
                   onChange={(e) => setMetode(e.target.value as MetodePembayaran)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
                 >
                   <option value="tunai">Tunai</option>
                   <option value="transfer">Transfer</option>
@@ -840,7 +840,7 @@ export function PengeluaranView({
                 value={penerima}
                 onChange={(e) => setPenerima(e.target.value)}
                 placeholder="Nama toko, rekanan, atau penerima dana"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
@@ -849,9 +849,9 @@ export function PengeluaranView({
               <label className="block text-xs font-medium text-slate-700">
                 Foto Bukti / Nota (Opsional · JPG atau PNG)
               </label>
-              <div className="mt-1.5 flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                  <Upload className="h-3.5 w-3.5" />
+              <div className="mt-1.5 flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-blue-950/25 bg-blue-50/40 p-3">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-blue-950/20 bg-white px-3 py-1.5 text-xs font-medium text-[#0f295c] hover:bg-blue-50">
+                  <Upload className="h-3.5 w-3.5 text-amber-600" />
                   {compressing ? 'Mengompres...' : 'Pilih Gambar'}
                   <input
                     type="file"
@@ -878,7 +878,7 @@ export function PengeluaranView({
                     </button>
                   </div>
                 ) : existingBuktiUrl ? (
-                  <div className="flex flex-1 items-center justify-between gap-2 text-xs text-[#3b1c6b]">
+                  <div className="flex flex-1 items-center justify-between gap-2 text-xs text-[#163a82]">
                     <span>Lampiran foto bukti sudah tersimpan</span>
                     <button
                       type="button"
@@ -909,25 +909,25 @@ export function PengeluaranView({
                 value={catatan}
                 onChange={(e) => setCatatan(e.target.value)}
                 placeholder="Keterangan tambahan bila diperlukan"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4c2488] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-blue-950/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-blue-900/10 pt-4">
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-blue-950/20 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50/60"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={saving || compressing}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2b134f] ring-1 ring-amber-400/35 px-4 py-2 text-sm font-semibold text-white hover:bg-[#3a1a69] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0c214a] to-[#173d87] px-4 py-2 text-sm font-semibold text-amber-50 ring-1 ring-amber-400/45 hover:from-[#12306b] hover:to-[#1f4ea8] disabled:opacity-60"
               >
-                {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+                {saving && <Loader2 className="h-4 w-4 animate-spin text-amber-300" />}
                 {saving ? 'Menyimpan...' : 'Simpan Pengeluaran'}
               </button>
             </div>
@@ -945,7 +945,7 @@ export function PengeluaranView({
       >
         {previewLoading ? (
           <div className="flex h-64 flex-col items-center justify-center gap-2 text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-emerald-700" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#1d4ed8]" />
             <p className="text-xs">Membuat tautan aman (Signed URL)...</p>
           </div>
         ) : previewSignedUrl ? (
